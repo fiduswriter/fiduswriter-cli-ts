@@ -46,11 +46,11 @@
         "access": "public"
     },
     "dependencies": {
-        "@fiduswriter/books": "^0.2.1",
-        "@fiduswriter/document": "^0.3.39",
+        "@fiduswriter/books": "^0.2.4",
+        "@fiduswriter/document": "^0.3.43",
         "citeproc-plus": "^2.0.4",
         "commander": "^15.0.0",
-        "fwtoolkit": "^0.2.31",
+        "fwtoolkit": "^1.0.0",
         "happy-dom": "^21.0.0",
         "jszip": "^3.10.2",
         "prosemirror-commands": "^1.7.2",

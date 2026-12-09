@@ -167,11 +167,11 @@ importers:
   .:
     dependencies:
       '@fiduswriter/books':
-        specifier: ^0.2.4
-        version: 0.2.4(@pdfme/pdf-lib@6.2.2)(prosemirror-commands@1.7.2)(prosemirror-gapcursor@1.4.1)(prosemirror-history@1.5.1)(prosemirror-keymap@1.2.3)(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)
+        specifier: file:../fiduswriter-books-ts
+        version: file:../fiduswriter-books-ts(@pdfme/pdf-lib@6.2.2)(prosemirror-commands@1.7.2)(prosemirror-gapcursor@1.4.1)(prosemirror-history@1.5.1)(prosemirror-keymap@1.2.3)(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)
       '@fiduswriter/document':
-        specifier: ^0.3.43
-        version: 0.3.43(@pdfme/pdf-lib@6.2.2)
+        specifier: file:../fiduswriter-document-ts
+        version: file:../fiduswriter-document-ts(@pdfme/pdf-lib@6.2.2)
       citeproc-plus:
         specifier: ^2.0.4
         version: 2.0.4
@@ -179,8 +179,8 @@ importers:
         specifier: ^15.0.0
         version: 15.0.0
       fwtoolkit:
-        specifier: ^1.0.0
-        version: 1.0.0(prosemirror-commands@1.7.2)(prosemirror-gapcursor@1.4.1)(prosemirror-history@1.5.1)(prosemirror-keymap@1.2.3)(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)
+        specifier: file:../fwtoolkit
+        version: file:../fwtoolkit(prosemirror-commands@1.7.2)(prosemirror-gapcursor@1.4.1)(prosemirror-history@1.5.1)(prosemirror-keymap@1.2.3)(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)
       happy-dom:
         specifier: ^21.0.0
         version: 21.0.4
@@ -457,11 +457,11 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@fiduswriter/books@0.2.4':
-    resolution: {integrity: sha512-mXRGOYkRtv7lyIpoXuRh+NgXZgqYGDaSUJm56vAKw1QwkiZZB5xBjYTJHdBFg1XDBOTWVcYH8KPG0exDhSigfA==}
+  '@fiduswriter/books@file:../fiduswriter-books-ts':
+    resolution: {directory: ../fiduswriter-books-ts, type: directory}
 
-  '@fiduswriter/document@0.3.43':
-    resolution: {integrity: sha512-NcWkS2K4zcFMNyhC/AKcS0+saYnw+GWtSLCpxJ4y2ZxNEVt4oUcGueCi86mDr2yJU+xfxqI9XW2H26F0V8N1Mg==}
+  '@fiduswriter/document@file:../fiduswriter-document-ts':
+    resolution: {directory: ../fiduswriter-document-ts, type: directory}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -1105,8 +1105,8 @@ packages:
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
     os: [darwin]
 
-  fwtoolkit@1.0.0:
-    resolution: {integrity: sha512-PaUxiVsTTw/vR8w71dhBrFCyO99m5L6pqFUSPfNTNm9+UN/h3SdDPiiUOnNdx494imm0ZmSKzAxMYZOpYL67YA==}
+  fwtoolkit@file:../fwtoolkit:
+    resolution: {directory: ../fwtoolkit, type: directory}
     peerDependencies:
       prosemirror-commands: ^1.7.0
       prosemirror-gapcursor: ^1.4.1
@@ -1123,6 +1123,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   globals@17.13.0:
     resolution: {integrity: sha512-RwMTC61u7hrG3ZJMkZQOK4JLJrKS8QtoTii63EmWvFXHqycY9FObBJQCbsLxSO8kjKhWE5kV1GC+Vb1g3RI0Zg==}
@@ -1298,8 +1299,11 @@ packages:
   pages-to-pdf@0.4.1:
     resolution: {integrity: sha512-Y91uRab9lJNzw9M89QPzX6pd/ITG9MGSMx7RCA9cY7l3SM3oh5Tj9i8XTrIBxUyffiHFWVcsz+W6MotuwMwqBA==}
 
-  paginate-for-print@1.1.3:
-    resolution: {integrity: sha512-7t8M9v4KtisLIW0860f11A0VgdVByli45qcdey8ckFmZA2W/wwVKRcrVRQobWBpX2YoQoesEIf0x0gy21ja9yQ==}
+  pages-to-pdf@file:../../pagination/pages-to-pdf:
+    resolution: {directory: ../../pagination/pages-to-pdf, type: directory}
+
+  paginate-for-print@file:../../pagination/paginate-for-print:
+    resolution: {directory: ../../pagination/paginate-for-print, type: directory}
 
   pako@0.2.9:
     resolution: {integrity: sha512-NUcwaKxUxWrZLpDG+z/xZaCgQITkA/Dv4V/T6bw7VON6l1Xz/VnrBqrYjZQ12TamKHzITTfOEIYUj48y2KXImA==}
@@ -1701,13 +1705,13 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@fiduswriter/books@0.2.4(@pdfme/pdf-lib@6.2.2)(prosemirror-commands@1.7.2)(prosemirror-gapcursor@1.4.1)(prosemirror-history@1.5.1)(prosemirror-keymap@1.2.3)(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)':
+  '@fiduswriter/books@file:../fiduswriter-books-ts(@pdfme/pdf-lib@6.2.2)(prosemirror-commands@1.7.2)(prosemirror-gapcursor@1.4.1)(prosemirror-history@1.5.1)(prosemirror-keymap@1.2.3)(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)':
     dependencies:
-      '@fiduswriter/document': 0.3.43(@pdfme/pdf-lib@6.2.2)
+      '@fiduswriter/document': file:../fiduswriter-document-ts(@pdfme/pdf-lib@6.2.2)
       bibliojson: 4.1.0
       downloadjs: 1.4.7
       fast-deep-equal: 3.1.3
-      fwtoolkit: 1.0.0(prosemirror-commands@1.7.2)(prosemirror-gapcursor@1.4.1)(prosemirror-history@1.5.1)(prosemirror-keymap@1.2.3)(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)
+      fwtoolkit: file:../fwtoolkit(prosemirror-commands@1.7.2)(prosemirror-gapcursor@1.4.1)(prosemirror-history@1.5.1)(prosemirror-keymap@1.2.3)(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)
       js-beautify: 2.0.3
       jszip: 3.10.2
     transitivePeerDependencies:
@@ -1720,7 +1724,7 @@ snapshots:
       - prosemirror-state
       - prosemirror-view
 
-  '@fiduswriter/document@0.3.43(@pdfme/pdf-lib@6.2.2)':
+  '@fiduswriter/document@file:../fiduswriter-document-ts(@pdfme/pdf-lib@6.2.2)':
     dependencies:
       '@mathjax/mathjax-newcm-font': 4.1.3
       '@mathjax/src': 4.1.3
@@ -1730,15 +1734,15 @@ snapshots:
       downloadjs: 1.4.7
       fast-deep-equal: 3.1.3
       fast-xml-parser: 5.11.2
-      fwtoolkit: 1.0.0(prosemirror-commands@1.7.2)(prosemirror-gapcursor@1.4.1)(prosemirror-history@1.5.1)(prosemirror-keymap@1.2.3)(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)
+      fwtoolkit: file:../fwtoolkit(prosemirror-commands@1.7.2)(prosemirror-gapcursor@1.4.1)(prosemirror-history@1.5.1)(prosemirror-keymap@1.2.3)(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)
       jszip: 3.10.2
       mathlive: 0.111.4
       mathml-to-latex: 1.8.0
       mathml2omml: 0.5.0
       node-html-parser: 9.0.4
       orderedmap: 2.1.1
-      pages-to-pdf: 0.4.1
-      paginate-for-print: 1.1.3(@pdfme/pdf-lib@6.2.2)
+      pages-to-pdf: file:../../pagination/pages-to-pdf
+      paginate-for-print: file:../../pagination/paginate-for-print(@pdfme/pdf-lib@6.2.2)
       prettier: 3.9.10
       prosemirror-commands: 1.7.2
       prosemirror-gapcursor: 1.4.1
@@ -2399,7 +2403,7 @@ snapshots:
   fsevents@2.3.3:
     optional: true
 
-  fwtoolkit@1.0.0(prosemirror-commands@1.7.2)(prosemirror-gapcursor@1.4.1)(prosemirror-history@1.5.1)(prosemirror-keymap@1.2.3)(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6):
+  fwtoolkit@file:../fwtoolkit(prosemirror-commands@1.7.2)(prosemirror-gapcursor@1.4.1)(prosemirror-history@1.5.1)(prosemirror-keymap@1.2.3)(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6):
     dependencies:
       diff-dom: 5.2.1
       jszip: 3.10.2
@@ -2596,7 +2600,15 @@ snapshots:
       fontkit: 2.0.4
       svg4pdf-lib: 0.1.2(@pdfme/pdf-lib@6.2.2)
 
-  paginate-for-print@1.1.3(@pdfme/pdf-lib@6.2.2):
+  pages-to-pdf@file:../../pagination/pages-to-pdf:
+    dependencies:
+      '@mathjax/src': 4.1.3
+      '@pdfme/pdf-lib': 6.2.2
+      fonteditor-core: 2.6.3
+      fontkit: 2.0.4
+      svg4pdf-lib: 0.1.2(@pdfme/pdf-lib@6.2.2)
+
+  paginate-for-print@file:../../pagination/paginate-for-print(@pdfme/pdf-lib@6.2.2):
     dependencies:
       '@babel/runtime': 7.29.7
       '@chenglou/pretext': 0.0.8
